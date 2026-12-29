@@ -1,0 +1,17 @@
+PASS	baseline: sample users (affiliated, panel A)	1443	1443
+PASS	baseline: N of panel A (affiliated)	5772	5772
+PASS	baseline: user-days in both	5772	5772
+PASS	baseline: cell by cell: Release	0	0
+PASS	baseline: cell by cell: Output	0	0
+PASS	baseline: cell by cell: PushPull	0	0
+PASS	baseline: cell by cell: n_events	0	0
+PASS	baseline: panel A days in code/settings.py equal the paper's	{'pre': ['2023-03-27', '2023-03-28'], 'post': ['2023-04-03', '2023-04-04']}	{'pre': ['2023-03-27', '2023-03-28'], 'post': ['2023-04-03', '2023-04-04']}
+PASS	baseline: main coefficient: ours vs DiD of truth means	-0.012169	-0.012169
+PASS	baseline: clustered s.e.: ours vs user-change formula on the truth	0.009294	0.009294
+PASS	large made-up panel: planted effect recovered within 3 s.e.	-0.01945 (0.00104)	-0.02
+PASS	planted (i) Release as a count caught by: cell by cell: Release; main coefficient: ours vs DiD of truth means; clustered s.e.: ours vs user-change formula on the truth
+PASS	planted (ii) day from local time caught by: cell by cell: Output; cell by cell: PushPull; cell by cell: n_events
+PASS	planted (iii) unbalanced panel (users without events dropped) caught by: sample users (affiliated, panel A); N of panel A (affiliated); user-days in both
+PASS	planted (iv) Spain added to the control caught by: sample users (affiliated, panel A); N of panel A (affiliated); user-days in both
+PASS	planted (v) case-sensitive login join caught by: sample users (affiliated, panel A); N of panel A (affiliated); user-days in both
+PASS	no printed target in code/ or the generator	none

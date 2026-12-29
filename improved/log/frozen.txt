@@ -1,0 +1,80 @@
+Frozen note, study 3461: Kreitmeir and Raschky, "The Unintended Consequences of Censoring Digital Technology - Evidence from
+Italy's ChatGPT Ban", arXiv 2304.09339 version 1 (18 April 2023; title page dated 20 April 2023). Part: BUILD, route 3 (code from the
+paper, key data private). Written before any code was run.
+Clock (output of `date`): Tue Dec 29 03:43:05 PST 2026
+
+1. Main number and its place
+- Table 1, panel A ("Pre 27/28.03 - Post 03/04.04"), column (2), users with affiliation, outcome Release: Treat x Post = -0.012,
+  standard error 0.005, N = 18332 (PDF page 9). Text, page 7: "Considering the mean of Release in the sample of 0.024, the point
+  translates into an approx. 50% reduction". Abstract: "decreased by around 50% in the first two business days after the ban".
+- Side numbers of the same table (not the level): panel A column (2) "Post" = 0.002 (0.002); panel A columns (5) to (8) for users
+  without affiliation, Release -0.003 (0.005), N = 14496; panel B Release -0.003 (0.004), N = 31983.
+- Runner-up (Figure 1, page 8): event study of the same outcome, day 1 and day 2 points read by eye at about -0.018 and -0.015.
+
+2. Match rule (no run on the authors' data is possible here, so no match can be claimed; the rule is frozen for any later run)
+Within 4 percent in levels and the same direction; AND, because the number has one or two digits, it must round to the printed digits
+(-0.012, and 50 percent). Both conditions hold together. Standard error reported beside the coefficient.
+
+3. Gate (route 2, public rebuild): failed, recorded before the build.
+- GH Archive hourly files: https://data.gharchive.org/2023-04-03-10.json.gz answers 200 with 107,880,978 bytes. Panel A alone needs
+  4 days x 24 hours = 96 such files (about 10 GB); the full window of 27 March to 11 April needs 384. Above the 50 MB stop. Not fetched.
+- The user lists with location and company come from the GitHub GraphQL API, which needs a signed-in token. Not available here.
+- The authors' archived lists (Software Heritage copy of the withdrawn repository) do not count as published (ruling of the project
+  lead). Read for layout only: README and the header line of the four merged files. No row was read or copied.
+So: level 4 at most, "our code, never run on the authors' data".
+
+4. Inputs our code expects (made-up copies only in this build)
+(a) User lists, one CSV per country, layout of the authors' scraper output as its README and header line show: an unnamed leading
+    index column, then login, name, location, company, followers, following, repositories, createdAt, updatedAt. File names
+    github_users_merged_<country>.csv. "repositories" is taken as a count (Table A.1 reports "# of repositories").
+(b) GH Archive hourly files, https://data.gharchive.org/YYYY-MM-DD-H.json.gz (UTC hours, H without leading zero), one JSON event per
+    line, with fields id, type, actor{id, login, display_login, url, avatar_url}, repo{id, name, url}, payload, public, created_at
+    (UTC, ISO 8601 with Z), and org on some events. The paper used the BigQuery copy of the same data (page 5); same events.
+
+5. Choices the paper leaves open, with the option chosen (each is a named switch in code/settings.py)
+- TREATED = italy; CONTROL = austria, france (page 4: "Italy (treatment), Austria and France (control)"). Spain and Germany, which
+  the archived repository also holds, are not used.
+- LOGIN_MATCH = case-insensitive join of the event actor login to the list login (page 5 "joined via the unique GitHub user login";
+  GitHub logins are case-insensitive).
+- DUPLICATE_LOGINS: a login listed twice in one country is kept once; a login listed in two countries is dropped (country unknown).
+  The paper is silent; the archived README says post-processing "remove duplicates".
+- AFFILIATION = the company field is not blank (page 5: "users who have entered an organisational affiliation (i.e. company,
+  research organisation)"; the user query returns only the company field for this).
+- SAMPLE_RULE = a listed user enters the sample if the user has at least one public event in the data window 27 March to 11 April 2023
+  (page 4 gives this window). The paper does not say how 8,193 users were kept from the scraped lists. This is the choice I am least
+  sure of. Alternative switch values: "all_listed", "active_in_panel_days".
+- DAY_CLOCK = UTC: the day of an event is its UTC date (GH Archive time; Figure B.1 is drawn in UTC, footnote 8). Alternative
+  "local" (UTC+2, footnote 8).
+- PANEL = balanced: every sample user on every panel day, zero when no event (N = 4 x users in panel A; 18332 = 4 x 4583).
+- RELEASE = 1 if at least one ReleaseEvent by the user that day (page 5, "indicator variable"); not a count.
+- PANEL_A days: pre 2023-03-27, 2023-03-28; post 2023-04-03, 2023-04-04 (page 6). PANEL_B days: pre 27, 28, 29 March; post 5, 6, 11
+  April (Table 1 header; footnote 7 drops Good Friday 7 April; the text says "Monday (April 11th)", but 11 April 2023 is a Tuesday;
+  the date is kept). Note: the printed N of panel B (31983 = 7 x 4569) implies seven days per user, not six; not resolved.
+- MODEL for Table 1: Y_it = a_i + b Treat_i x Post_t + c Post_t + e_it (Table 1 reports Post beside Treat x Post and its note says
+  "All specifications include user fixed effects"; day effects would absorb Post, so none). OLS, user effects absorbed.
+- CLUSTER = user. Small-sample factor as Stata xtreg, fe vce(cluster): G/(G-1) x (N-1)/(N-K), K = regressors not absorbed (the user
+  effects are nested in the clusters). The coefficient does not depend on it.
+- PERCENT = b / mean of Release over the estimation sample (all four days, both groups), as page 7 states "the mean of Release in the
+  sample". Alternative: mean of the treated group before the ban.
+- Other outcomes (side): Output = count of PushEvent, PullRequestEvent, PullRequestReviewCommentEvent, CommitCommentEvent, CreateEvent,
+  IssuesEvent (page 5 after Holub and Thies); PushPull = PushEvent + PullRequestEvent; Events = log transform of the count of all
+  events. Its transform is not stated: Table A.1 prints a negative mean of "Pre Events" (-1.050), which rules out log(1 + n). Switch
+  EVENTS_LOG_SHIFT, default 1 (log(1 + n)), marked as not the authors' transform.
+- Event study (Figure 1, equation 1), diagnostic only: user and day effects, Treat x day dummies for tau = -3..-1 (28, 29, 30 March)
+  and 0..4 (3, 4, 5, 6, 11 April), 31 March left out (figure note). 27 March is not named by equation 1 and is left out.
+
+6. Tests that must fail when an error is planted (run on made-up files)
+- The built user-day panel equals, cell by cell, the truth panel written by the generator of made-up files.
+- N = 4 x number of sample users in panel A (balanced).
+- The regression coefficient equals the difference in differences of the four group means (an identity for a balanced panel).
+- On a large made-up panel with a known effect, the estimate lies within 3 standard errors of the planted effect.
+- Planted errors: (i) Release as a count, not an indicator (wrong aggregation); (ii) day from local time, not UTC (wrong filter);
+  (iii) users without events on the panel days dropped (wrong merge, unbalanced panel); (iv) Spain added to the control (wrong
+  filter); (v) case-sensitive login join (wrong merge key). Each must make at least one check fail.
+- No printed target appears in code/ or in the generator; printed numbers live in test/ only.
+
+7. What I had seen of the result before writing this note: the printed numbers above, read in the paper. No output of our code exists.
+
+Added Tue Dec 29 03:43:48 PST 2026 (before any run): for planted error (v) to be detectable, the generator writes about 2 percent of list logins in a
+different letter case from the event logins (a user whose login case differs between the two sources). This is a feature of the
+made-up files, not a claim about the real ones.

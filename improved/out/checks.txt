@@ -1,0 +1,8 @@
+PASS	panel A aff=1: regression b equals DiD of the four means	-0.012168974357	-0.012168974357
+PASS	panel A aff=1: N = days x users (balanced)	5772	4 x 1443
+PASS	panel A aff=0: regression b equals DiD of the four means	-0.007180147714	-0.007180147714
+PASS	panel A aff=0: N = days x users (balanced)	4832	4 x 1208
+PASS	panel B aff=1: regression b equals DiD of the four means	0.012926557333	0.012926557333
+PASS	panel B aff=1: N = days x users (balanced)	8658	6 x 1443
+PASS	panel B aff=0: regression b equals DiD of the four means	-0.012357436157	-0.012357436157
+PASS	panel B aff=0: N = days x users (balanced)	7248	6 x 1208

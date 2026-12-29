@@ -1,0 +1,3 @@
+Main output: Table 1, panel A, users with affiliation, Release, Treat x Post
+coefficient -0.0122 (clustered s.e. 0.0093), N = 5772, users = 1443
+mean of Release in the sample 0.0303; change -40.1 percent

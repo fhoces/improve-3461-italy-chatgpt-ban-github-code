@@ -1,0 +1,18 @@
+switch	value	place in the paper
+TREATED / CONTROL	['italy'] / ['austria', 'france']	page 4, section 3.1
+WINDOW	2023-03-27 to 2023-04-11	page 4, section 3.1
+LOGIN_CASE_INSENSITIVE	True	page 5 (join by login); not stated
+DROP_LOGINS_IN_TWO_COUNTRIES	True	not stated
+AFFILIATION_FIELD	company not blank	page 5
+SAMPLE_RULE	active_in_window	not stated (how the sample users were kept from the lists)
+DAY_CLOCK	UTC	Figure B.1 and footnote 8 (UTC)
+RELEASE_AS_INDICATOR	True	page 5
+OUTPUT_TYPES	PushEvent+PullRequestEvent+PullRequestReviewCommentEvent+CommitCommentEvent+CreateEvent+IssuesEvent	page 5
+PUSHPULL_TYPES	PushEvent+PullRequestEvent	page 5
+EVENTS_LOG_SHIFT	1.0	page 5 says log; shift not stated (Table A.1)
+BALANCED_PANEL	True	Table 1, N = 4 x users
+PANELS	{'A': {'pre': ['2023-03-27', '2023-03-28'], 'post': ['2023-04-03', '2023-04-04']}, 'B': {'pre': ['2023-03-27', '2023-03-28', '2023-03-29'], 'post': ['2023-04-05', '2023-04-06', '2023-04-11']}}	Table 1 headers, page 6, footnote 7
+MODEL	user effects + Treat x Post + Post	Table 1 and its note
+CLUSTER / SMALL_SAMPLE	user / stata_xtreg	Table 1 note; factor not stated
+PERCENT_BASE	sample	page 7
+EVENT_DAYS	{-3: '2023-03-28', -2: '2023-03-29', -1: '2023-03-30', 'ref': '2023-03-31', 0: '2023-04-03', 1: '2023-04-04', 2: '2023-04-05', 3: '2023-04-06', 4: '2023-04-11'}	equation 1 and Figure 1 note

@@ -1,0 +1,7 @@
+group	affiliated	users
+control	0	874
+control	1	1039
+treatment	0	334
+treatment	1	404
+listed_users_after_dedupe	-	4379
+logins_in_two_countries_dropped	-	32
