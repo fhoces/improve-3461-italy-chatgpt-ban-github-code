@@ -5,8 +5,8 @@
 | Study | The Unintended Consequences of Censoring Digital Technology - Evidence from Italy's ChatGPT Ban |
 | Authors | David H. Kreitmeir and Paul A. Raschky, 2023 |
 | Version used | arXiv 2304.09339, version 1 (18 April 2023), https://arxiv.org/abs/2304.09339v1 |
-| Census score before | 3 of 7: method described in detail; no code or data published |
-| Census score after | 4 of 7: code written from the paper, from the user lists and the hourly GitHub event files to Table 1, tested on made-up files; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: method described in detail; no code or data published |
+| Census score after | 3 of 6: code written from the paper, from the user lists and the hourly GitHub event files to Table 1, tested on made-up files; mark "our code, never run on the authors' data" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 4.61 dollars at API list prices: 2.40 for the searches, the code and its checks and 2.21 for the second check and this repository |
